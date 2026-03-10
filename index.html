@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.SHADIL VIDEO DOWNLOADER!</title>
+  <meta name="description" content="Download any video or audio in MP3 or MP4 format — fast, free, and simple.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ═══════════ HOME PAGE ═══════════ -->
+    <div id="home-view">
+      <header class="hero">
+        <h1>
+          <span class="word-video">.SHADIL VIDEO </span><span class="word-dl">DOWNLOADER!</span>
+        </h1>
+        <p class="hero-sub">YouTube · Instagram · TikTok · Facebook · and more</p>
+      </header>
+
+      <div class="search-wrap">
+        <div class="search-container">
+          <input type="text" id="video-url" class="search-input" placeholder="Paste link here" autocomplete="off">
+          <div id="main-loader" class="loader"></div>
+          <button id="get-btn" class="get-btn">GET</button>
+        </div>
+      </div>
+
+      <!-- ═══════════ HOW IT WORKS SLIDER ═══════════ -->
+      <div class="hiw-slider">
+        <div class="hiw-track" id="hiw-track">
+          <!-- Slide 1 -->
+          <div class="hiw-slide">
+            <div class="hiw-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <div class="hiw-text">
+              <h4>1. Find a Video</h4>
+              <p>Copy the link of any video from YouTube, Instagram, etc.</p>
+            </div>
+            <img src="https://robohash.org/find_video.png?set=set1" alt="Robot Character" class="hiw-character-img">
+          </div>
+          <!-- Slide 2 -->
+          <div class="hiw-slide">
+            <div class="hiw-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </div>
+            <div class="hiw-text">
+              <h4>2. Paste the Link</h4>
+              <p>Paste the copied link into the search bar above.</p>
+            </div>
+            <img src="https://robohash.org/paste_link.png?set=set2" alt="Monster Character" class="hiw-character-img">
+          </div>
+          <!-- Slide 3 -->
+          <div class="hiw-slide">
+            <div class="hiw-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <div class="hiw-text">
+              <h4>3. Click GET</h4>
+              <p>We'll quickly fetch all available video and audio formats.</p>
+            </div>
+            <img src="https://robohash.org/click_get.png?set=set3" alt="Floating Robot Head" class="hiw-character-img">
+          </div>
+          <!-- Slide 4 -->
+          <div class="hiw-slide">
+            <div class="hiw-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </div>
+            <div class="hiw-text">
+              <h4>4. Download</h4>
+              <p>Choose your preferred MP3 or MP4 format and save it.</p>
+            </div>
+            <img src="https://robohash.org/download.png?set=set4" alt="Cat Character" class="hiw-character-img">
+          </div>
+        </div>
+        <!-- Dots -->
+        <div class="hiw-dots" id="hiw-dots">
+          <span class="hiw-dot active" data-index="0"></span>
+          <span class="hiw-dot" data-index="1"></span>
+          <span class="hiw-dot" data-index="2"></span>
+          <span class="hiw-dot" data-index="3"></span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══════════ MODAL / DOWNLOAD PANEL ═══════════ -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-content">
+
+        <!-- Close Button -->
+        <button class="modal-close" id="modal-close" title="Close">✕</button>
+
+        <!-- LEFT: Thumbnail + Title -->
+        <div class="video-info">
+          <p class="video-title" id="file-name">FILENAME</p>
+          <p class="video-meta" id="video-duration"></p>
+          <div class="thumbnail-container">
+            <img id="thumbnail" src="" alt="Video thumbnail">
+          </div>
+        </div>
+
+        <!-- CENTER: MP3 / MP4 Format Buttons -->
+        <div class="format-controls">
+          <div class="format-column">
+            <div class="format-header">MP3</div>
+            <div id="mp3-formats" class="format-list"></div>
+          </div>
+          <div class="format-column">
+            <div class="format-header">MP4</div>
+            <div id="mp4-formats" class="format-list"></div>
+          </div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div id="progress-section" class="progress-section" style="display: none;">
+          <div class="progress-info">
+            <span id="progress-status">Downloading...</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+          </div>
+          <div id="progress-details" class="progress-details">0 MB of 0 MB</div>
+        </div>
+
+        <!-- RIGHT: Convert Next -->
+        <div class="convert-next">
+          <h3>Convert Next</h3>
+          <div class="convert-divider"></div>
+          <div class="small-search">
+            <input type="text" id="next-url" placeholder="Paste link here" autocomplete="off">
+            <button id="next-get-btn" class="get-btn">GET</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
